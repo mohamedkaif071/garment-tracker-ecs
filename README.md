@@ -109,4 +109,4 @@ This is a learning project, so I made some cost and scope trade-offs on purpose:
 
 ## Cost
 
-The full stack is estimated to cost about $0.20 to $0.30 per hour while it is running, so I build, test and destroy in one sitting.
+While it runs, the main costs are the RDS database, the two load balancers, the interface VPC endpoints (ECR, CloudWatch Logs and Secrets Manager) and the Fargate tasks. I have not measured the hourly cost of this container version. The earlier EC2 version was estimated at about $0.20 to $0.30 per hour, and the extra endpoints add to the cost here. So I build, test and destroy in one sitting, then check that nothing is left running.
