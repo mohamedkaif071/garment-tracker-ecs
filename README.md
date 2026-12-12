@@ -85,6 +85,8 @@ After that, I moved the app tier to containers (ECS Fargate) and tested that ver
 - **The service is healthy:** ECS reported 2 of 2 tasks running and a steady state, one task in each Availability Zone, with the load balancer health checks passing.
 - **The site works end to end:** through the public load balancer I opened the page and saved an order. The container logs showed the requests and the health checks.
 - **The database login comes from Secrets Manager:** the container receives it as environment variables at startup, so it is not in the image or the code.
+- **It deploys from a fresh copy of this repo:** I cloned this repository into a clean CloudShell, created the ECR repository, built and pushed the image, and ran `terraform apply` (63 resources added after the ECR repository). The service reached 2 of 2 running tasks and the site worked.
+- **The app alarm watches the containers:** `tracker-app-unhealthy` was pointing at the old EC2 target group. I changed it to the container target group, and `aws cloudwatch describe-alarms` showed it in the OK state on `tracker-app-ecs-tg`. I did not force a container to fail to see the alarm fire.
 - **Clean teardown:** after `terraform destroy`, I checked in eu-west-2 that no database, load balancers, VPC endpoints, ECS clusters, ECR repositories or database snapshots were left.
 
 ## Known limits
