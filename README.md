@@ -80,12 +80,13 @@ I built the full stack with `terraform apply`, tested it, then destroyed it with
 
 After that, I moved the app tier to containers (ECS Fargate) and tested that version the same way:
 
-- **The container stack builds from code:** the ECR repository was created first so I could push the image, then one `terraform apply` added the other 63 resources.
+- **The container stack builds from code:** the ECR repository was created first so I could push the image, then one `terraform apply` added the rest.
 - **The service is healthy:** ECS reported 2 of 2 tasks running and a steady state, one task in each Availability Zone, with the load balancer health checks passing.
 - **The site works end to end:** through the public load balancer I opened the page and saved an order. The container logs showed the requests and the health checks.
 - **The database login comes from Secrets Manager:** the container receives it as environment variables at startup, so it is not in the image or the code.
-- **It deploys from a fresh copy of this repo:** I cloned this repository into a clean CloudShell, created the ECR repository, built and pushed the image, and ran `terraform apply` (63 resources added after the ECR repository). The service reached 2 of 2 running tasks and the site worked.
+- **It deploys from a fresh copy of this repo:** I cloned this repository into a clean CloudShell, created the ECR repository, built and pushed the image, and ran `terraform apply`. The service reached 2 of 2 running tasks and the site worked.
 - **The app alarm watches the containers:** `tracker-app-unhealthy` was pointing at the old EC2 target group. I changed it to the container target group, and `aws cloudwatch describe-alarms` showed it in the OK state on `tracker-app-ecs-tg`. I did not force a container to fail to see the alarm fire.
+- **It still works after removing the unused EC2 app code:** I deleted the old EC2 app servers' Terraform (launch template, Auto Scaling group, target group and IAM role), then repeated the whole test from a fresh clone of that branch. Terraform built 58 resources (plus one read-only image lookup), ECS ran 2 of 2 containers, and the site saved an order.
 - **Clean teardown:** after `terraform destroy`, I checked in eu-west-2 that no database, load balancers, VPC endpoints, ECS clusters, ECR repositories or database snapshots were left.
 
 ## Known limits
