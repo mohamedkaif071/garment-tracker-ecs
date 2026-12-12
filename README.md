@@ -29,15 +29,12 @@ This is the container version of my first project, [garment-tracker-aws](https:/
 | `security.tf` | Security groups for each tier and the rules between them (only your IP reaches the public load balancer) |
 | `private.tf` | Private route table and the S3 gateway endpoint, so private servers need no NAT gateway |
 | `secrets.tf` | Secrets Manager interface endpoint and its security group |
-| `iam.tf` | IAM role and instance profile for the app servers, allowed to read one secret only |
 | `database.tf` | RDS MySQL: private, encrypted, password generated and stored by AWS |
-| `app.tf` | Launch template for the old EC2 app servers (Apache + PHP), kept but now unused |
-| `index.php.tpl` | The original EC2 version of the tracker page, kept for reference |
-| `app_asg.tf` | Internal load balancer, a target group for the containers, and the old EC2 Auto Scaling group (set to 0 servers) |
+| `internal_alb.tf` | Internal load balancer and its listener, which forwards traffic to the containers |
 | `ecr.tf` | ECR repository that stores the app's Docker image |
 | `ecs.tf` | ECS cluster, Fargate task and service, task execution role, log group, and the ECR and CloudWatch Logs VPC endpoints |
 | `app/Dockerfile` and `app/index.php` | The PHP app packaged as a Docker image. It reads the database login from environment variables |
-| `web.tf` | Public load balancer, Nginx launch template and Auto Scaling group for the web tier |
+| `web.tf` | Public load balancer, the Amazon Linux image lookup, and the Nginx launch template and Auto Scaling group for the web tier |
 | `alerts.tf` | SNS topic, email subscription and 3 CloudWatch alarms |
 | `.github/workflows/check.yml` | GitHub Actions on every pull request and every push to `main`: Terraform fmt check, init, validate, and a plan against AWS using OIDC (no stored keys) |
 

@@ -1,3 +1,7 @@
+data "aws_ssm_parameter" "al2023" {
+  name = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
+}
+
 resource "aws_launch_template" "web" {
   name_prefix   = "tracker-web-"
   image_id      = data.aws_ssm_parameter.al2023.value
