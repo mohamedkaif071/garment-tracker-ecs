@@ -1,8 +1,10 @@
-# Garment Production Tracker on AWS
+# Garment Production Tracker on AWS (Containers)
 
 A three-tier web application on AWS, built entirely with Terraform. It tracks garment orders through production stages (Cutting, Stitching, Finishing, Packed, Delivered).
 
 **Region:** London (eu-west-2) · **Infrastructure as code:** Terraform · **CI:** GitHub Actions · **Data:** made-up sample data only
+
+This is the container version of my first project, [garment-tracker-aws](https://github.com/mohamedkaif071/garment-tracker-aws), which runs the same app on EC2 servers. Here the app tier runs as Docker containers on ECS Fargate.
 
 ## What it shows
 
