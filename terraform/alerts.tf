@@ -45,7 +45,7 @@ resource "aws_cloudwatch_metric_alarm" "app_unhealthy" {
 
   dimensions = {
     LoadBalancer = aws_lb.internal.arn_suffix
-    TargetGroup  = aws_lb_target_group.app.arn_suffix
+    TargetGroup  = aws_lb_target_group.app_ecs.arn_suffix
   }
 
   alarm_actions = [aws_sns_topic.alerts.arn]
